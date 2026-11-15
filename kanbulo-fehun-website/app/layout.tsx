@@ -17,7 +17,13 @@ export const metadata: Metadata = {
   description:
     'Maldivian uniform manufacturer and tailor since 2015. Shop school uniforms by school, and request quotes for corporate, hospitality and professional workwear.',
   keywords: ['school uniforms Maldives', 'corporate uniforms Maldives', 'Kanbulo', 'Hulhumalé tailoring', 'embroidery Maldives'],
-  generator: 'v0.app',
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 export const viewport: Viewport = {
