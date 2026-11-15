@@ -65,7 +65,7 @@ export const products: Product[] = [
     sizes: ['22', '24', '26', '28', '30', '32', '34', '36'],
     colours: ['White', 'Sky Blue'],
     stock: 120,
-    image: '/images/school-uniform.png',
+    image: '/images/school-uniform.jpg',
     description:
       'Breathable poly-cotton weave cut for Maldivian heat. Reinforced collar, double-stitched seams and a pocket ready for your school badge.',
     schools: allSchools,
@@ -79,7 +79,7 @@ export const products: Product[] = [
     sizes: ['22', '24', '26', '28', '30', '32', '34'],
     colours: ['Navy', 'Grey', 'Black'],
     stock: 64,
-    image: '/images/hero-students.png',
+    image: '/images/hero-students.jpg',
     description: 'Adjustable waist, durable twill and a crisp finish that holds through a full school year.',
     schools: ['demo-school-hulhumale', 'demo-international', 'demo-school-male'],
   },
@@ -92,7 +92,7 @@ export const products: Product[] = [
     sizes: ['22', '24', '26', '28', '30', '32'],
     colours: ['Navy', 'Maroon', 'Green'],
     stock: 8,
-    image: '/images/school-uniform.png',
+    image: '/images/school-uniform.jpg',
     description: 'Knife pleats stitched to stay sharp, with an elastic-back waistband for growing students.',
     schools: allSchools,
   },
@@ -105,7 +105,7 @@ export const products: Product[] = [
     sizes: ['20', '22', '24', '26', '28'],
     colours: ['Navy', 'White'],
     stock: 32,
-    image: '/images/hero-students.png',
+    image: '/images/hero-students.jpg',
     description: 'Modest full-length pinafore in lightweight fabric, designed for comfort through long school days.',
     schools: ['demo-school-hulhumale', 'demo-school-kulhudhuffushi'],
   },
@@ -118,7 +118,7 @@ export const products: Product[] = [
     sizes: ['Junior', 'Senior'],
     colours: ['Navy', 'Maroon', 'Green'],
     stock: 200,
-    image: '/images/school-uniform.png',
+    image: '/images/school-uniform.jpg',
     description: 'Woven tie with optional school stripe. Available in junior and senior lengths.',
     schools: allSchools,
   },
@@ -131,7 +131,7 @@ export const products: Product[] = [
     sizes: ['S', 'M', 'L'],
     colours: ['Black', 'Navy'],
     stock: 0,
-    image: '/images/school-uniform.png',
+    image: '/images/school-uniform.jpg',
     description: 'Durable belt with a smooth buckle, sized for primary and secondary students.',
     schools: allSchools,
   },
@@ -144,7 +144,7 @@ export const products: Product[] = [
     sizes: ['Standard'],
     colours: ['School colours'],
     stock: 300,
-    image: '/images/embroidery.png',
+    image: '/images/embroidery.jpg',
     description: 'Embroidered in-house on our multi-head machines for consistent, long-lasting detail.',
     schools: allSchools,
   },
@@ -157,7 +157,7 @@ export const products: Product[] = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colours: ['Red', 'Blue', 'Green', 'Yellow'],
     stock: 85,
-    image: '/images/hero-students.png',
+    image: '/images/hero-students.jpg',
     description: 'Quick-dry fabric for sports days and PE lessons, available in house colours.',
     schools: allSchools,
   },
@@ -170,7 +170,7 @@ export const products: Product[] = [
     sizes: ['Standard'],
     colours: ['Navy', 'Black'],
     stock: 22,
-    image: '/images/hero-students.png',
+    image: '/images/hero-students.jpg',
     description: 'Padded straps, a laptop sleeve and water-resistant base for island weather.',
     schools: allSchools,
   },
@@ -183,7 +183,7 @@ export const products: Product[] = [
     sizes: ['S', 'M', 'L', 'XL'],
     colours: ['Purple & Gold', 'Navy & Gold', 'Black & Gold'],
     stock: 40,
-    image: '/images/graduation.png',
+    image: '/images/graduation.jpg',
     description: 'Ceremonial gown with a satin stole, finished by our tailoring team for a dignified fit.',
     schools: allSchools,
   },
@@ -199,12 +199,12 @@ export const corporateCategories = [
 ]
 
 export const hospitalityCategories = [
-  { title: 'Restaurants & Cafés', body: 'Front-of-house shirts, aprons and service wear.', image: '/images/hospitality.png' },
-  { title: 'Chefs & Kitchens', body: 'Chef jackets, trousers, aprons and kitchen essentials.', image: '/images/hospitality.png' },
-  { title: 'Hotels & Resorts', body: 'Reception, guest services and island resort uniforms.', image: '/images/resort-staff.png' },
-  { title: 'Retail & Customer Service', body: 'Smart, comfortable uniforms for shop floors and counters.', image: '/images/corporate.png' },
-  { title: 'Healthcare & Medical', body: 'Scrubs, tunics and clinic wear in easy-care fabrics.', image: '/images/tailor.png' },
-  { title: 'Housekeeping & Service', body: 'Durable, breathable service uniforms for daily wear.', image: '/images/resort-staff.png' },
+  { title: 'Restaurants & Cafés', body: 'Front-of-house shirts, aprons and service wear.', image: '/images/hospitality.jpg' },
+  { title: 'Chefs & Kitchens', body: 'Chef jackets, trousers, aprons and kitchen essentials.', image: '/images/hospitality.jpg' },
+  { title: 'Hotels & Resorts', body: 'Reception, guest services and island resort uniforms.', image: '/images/resort-staff.jpg' },
+  { title: 'Retail & Customer Service', body: 'Smart, comfortable uniforms for shop floors and counters.', image: '/images/corporate.jpg' },
+  { title: 'Healthcare & Medical', body: 'Scrubs, tunics and clinic wear in easy-care fabrics.', image: '/images/tailor.jpg' },
+  { title: 'Housekeeping & Service', body: 'Durable, breathable service uniforms for daily wear.', image: '/images/resort-staff.jpg' },
 ]
 
 export type Location = {
@@ -213,17 +213,15 @@ export type Location = {
   island: string
   address: string
   phone: string
-  hours: string
   mapQuery: string
 }
 
-// Addresses and phone numbers are placeholders until managed in the admin portal.
 export const locations: Location[] = [
-  { id: 'hulhumale-1', name: 'Kan’bulo Hulhumalé — Flagship', island: 'Hulhumalé', address: 'Address to be confirmed', phone: 'To be confirmed', hours: 'Sat–Thu, 9:00–22:00', mapQuery: 'Hulhumale Maldives' },
-  { id: 'hulhumale-2', name: 'Kan’bulo Hulhumalé — Phase II', island: 'Hulhumalé', address: 'Address to be confirmed', phone: 'To be confirmed', hours: 'Sat–Thu, 9:00–22:00', mapQuery: 'Hulhumale Phase 2 Maldives' },
-  { id: 'male-1', name: 'Kan’bulo Malé', island: 'Malé', address: 'Address to be confirmed', phone: 'To be confirmed', hours: 'Sat–Thu, 9:00–22:00', mapQuery: 'Male Maldives' },
-  { id: 'male-2', name: 'Kan’bulo Malé — Workshop', island: 'Malé', address: 'Address to be confirmed', phone: 'To be confirmed', hours: 'By appointment', mapQuery: 'Male City Maldives' },
-  { id: 'kulhudhuffushi', name: 'Kan’bulo Kulhudhuffushi', island: 'Kulhudhuffushi', address: 'Address to be confirmed', phone: 'To be confirmed', hours: 'Sat–Thu, 9:00–21:00', mapQuery: 'Kulhudhuffushi Maldives' },
+  { id: 'kanbulo-fehun', name: 'Kanbulo Fehun', island: 'Hulhumalé', address: 'Maavaharu-4, Ground Floor, Nirolhumagu No 8, Hulhumalé, Republic of Maldives', phone: '+960 7269925', mapQuery: 'Maavaharu-4 Nirolhumagu No 8 Hulhumale Maldives' },
+  { id: 'kanbulo-fehun-kulhudhufushi', name: 'Kanbulo Fehun (Khulhudhufushi)', island: 'Kulhudhuffushi', address: 'Rannaru, Ground Floor, Ameenee Magu, Khulhudhufushi City, Republic of Maldives', phone: '+960 7679925', mapQuery: 'Rannaru Ameenee Magu Kulhudhuffushi Maldives' },
+  { id: 'kanbulo-wear', name: 'Kanbulo Wear', island: 'Malé', address: 'G. Meenaz Villa, Ground Floor, Raadhafathi Hingun, Malé, Republic of Maldives', phone: '+960 7369925', mapQuery: 'G Meenaz Villa Raadhafathi Hingun Male Maldives' },
+  { id: 'kanbulo-uniform-store', name: 'Kanbulo Uniform Store', island: 'Hulhumalé', address: 'Maavaharu 3, Ground Floor, Nirolhumagu No 8, Hulhumalé, Republic of Maldives', phone: '+960 7559925', mapQuery: 'Maavaharu 3 Nirolhumagu No 8 Hulhumale Maldives' },
+  { id: 'kanbulo-attire', name: 'Kanbulo Attire', island: 'Hulhumalé', address: 'Maavaharu 4, Ground Floor, Nirolhumagu No 8, Hulhumalé, Republic of Maldives', phone: '+960 7559925', mapQuery: 'Maavaharu 4 Nirolhumagu No 8 Hulhumale Maldives' },
 ]
 
 export type Project = {
@@ -236,12 +234,12 @@ export type Project = {
 
 // Demo portfolio entries. Replace with real, client-approved projects via the admin portal.
 export const projects: Project[] = [
-  { slug: 'demo-school-rollout', title: 'Sample project — School uniform rollout', category: 'School', image: '/images/hero-students.png', summary: 'Placeholder entry illustrating a full school uniform programme from sizing to delivery.' },
-  { slug: 'demo-corporate-refresh', title: 'Sample project — Corporate uniform refresh', category: 'Corporate', image: '/images/corporate.png', summary: 'Placeholder entry illustrating a branded office uniform with embroidered logo.' },
-  { slug: 'demo-kitchen-brigade', title: 'Sample project — Kitchen brigade workwear', category: 'Hospitality', image: '/images/hospitality.png', summary: 'Placeholder entry illustrating chef jackets and aprons for a restaurant team.' },
-  { slug: 'demo-resort-team', title: 'Sample project — Resort front-of-house', category: 'Hospitality', image: '/images/resort-staff.png', summary: 'Placeholder entry illustrating resort reception uniforms with custom piping.' },
-  { slug: 'demo-graduation', title: 'Sample project — Graduation ceremony', category: 'Institutional', image: '/images/graduation.png', summary: 'Placeholder entry illustrating graduation gowns and stoles for a ceremony.' },
-  { slug: 'demo-embroidery', title: 'Sample project — Logo embroidery run', category: 'Corporate', image: '/images/embroidery.png', summary: 'Placeholder entry illustrating a bulk embroidery order on polo shirts.' },
+  { slug: 'demo-school-rollout', title: 'Sample project — School uniform rollout', category: 'School', image: '/images/hero-students.jpg', summary: 'Placeholder entry illustrating a full school uniform programme from sizing to delivery.' },
+  { slug: 'demo-corporate-refresh', title: 'Sample project — Corporate uniform refresh', category: 'Corporate', image: '/images/corporate.jpg', summary: 'Placeholder entry illustrating a branded office uniform with embroidered logo.' },
+  { slug: 'demo-kitchen-brigade', title: 'Sample project — Kitchen brigade workwear', category: 'Hospitality', image: '/images/hospitality.jpg', summary: 'Placeholder entry illustrating chef jackets and aprons for a restaurant team.' },
+  { slug: 'demo-resort-team', title: 'Sample project — Resort front-of-house', category: 'Hospitality', image: '/images/resort-staff.jpg', summary: 'Placeholder entry illustrating resort reception uniforms with custom piping.' },
+  { slug: 'demo-graduation', title: 'Sample project — Graduation ceremony', category: 'Institutional', image: '/images/graduation.jpg', summary: 'Placeholder entry illustrating graduation gowns and stoles for a ceremony.' },
+  { slug: 'demo-embroidery', title: 'Sample project — Logo embroidery run', category: 'Corporate', image: '/images/embroidery.jpg', summary: 'Placeholder entry illustrating a bulk embroidery order on polo shirts.' },
 ]
 
 export type Post = {
@@ -259,7 +257,7 @@ export const posts: Post[] = [
     title: 'How to choose the right school uniform size',
     category: 'School Guides',
     excerpt: 'A simple guide for parents: measuring at home, allowing room to grow and when to visit us for a fitting.',
-    image: '/images/hero-students.png',
+    image: '/images/hero-students.jpg',
     body: [
       'Measure chest, waist and length with a soft tape while your child wears light clothing.',
       'Allow a little room to grow — around one size up for younger students mid-year — without compromising a neat fit.',
@@ -271,7 +269,7 @@ export const posts: Post[] = [
     title: 'Caring for uniforms in a humid island climate',
     category: 'Textile Care',
     excerpt: 'Keep whites bright and fabrics crisp through heat, humidity and salty air.',
-    image: '/images/school-uniform.png',
+    image: '/images/school-uniform.jpg',
     body: [
       'Wash in cool water and turn garments inside out to protect embroidery and colour.',
       'Dry in shade where possible: strong sun can fade dark fabrics over time.',
@@ -283,7 +281,7 @@ export const posts: Post[] = [
     title: 'Inside our embroidery studio',
     category: 'Craftsmanship',
     excerpt: 'How a logo becomes stitches: digitising, thread selection and quality checks.',
-    image: '/images/embroidery.png',
+    image: '/images/embroidery.jpg',
     body: [
       'Every logo begins as a digitised file that tells the machine where each stitch goes.',
       'We test-stitch on matching fabric, then check density, colour and alignment before production.',

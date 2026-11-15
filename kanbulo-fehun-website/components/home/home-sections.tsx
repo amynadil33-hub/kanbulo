@@ -40,7 +40,7 @@ export function Craft() {
   return (
     <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-2 md:items-center md:px-8 md:py-28">
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl md:aspect-square">
-        <Image src="/images/tailor.png" alt="Maldivian tailor in a purple headscarf sewing a navy uniform on an industrial machine" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src="/images/tailor.jpg" alt="Kanbulo tailor sewing black uniform trousers on an industrial machine" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
@@ -106,7 +106,7 @@ export function LocationsStrip() {
         </Link>
       </div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-        <Image src="/images/storefront.png" alt="Kan’bulo Fehun storefront at dusk with its illuminated signage" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <Image src="/images/storefront.jpg" alt="Kanbulo uniform store exterior with its purple storefront sign" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
     </section>
   )

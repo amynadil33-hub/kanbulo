@@ -34,7 +34,7 @@ export default function CorporatePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1fr_1.2fr] md:px-8">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-          <Image src="/images/corporate.png" alt="Maldivian professionals in tailored navy corporate uniforms" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+          <Image src="/images/corporate.jpg" alt="Uniform mannequin wearing a turquoise polo shirt and tailored black trousers" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
         </div>
         <div className="flex flex-col gap-8">
           <Eyebrow>Industries we serve</Eyebrow>
@@ -76,7 +76,7 @@ export default function CorporatePage() {
           </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <Image src="/images/embroidery.png" alt="Embroidery machine stitching a logo onto fabric" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/embroidery.jpg" alt="Kanbulo multi-head Ricoma embroidery machines in the workshop" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
       <QuoteBand />

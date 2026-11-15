@@ -26,7 +26,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-          <Image src="/images/storefront.png" alt="Kan’bulo Fehun storefront" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/storefront.jpg" alt="Kanbulo uniform store exterior" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
         </div>
       </section>
       <section className="bg-primary text-primary-foreground">

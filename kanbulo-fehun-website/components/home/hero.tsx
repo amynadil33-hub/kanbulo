@@ -7,12 +7,12 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
       <Image
-        src="/images/hero-students.png"
-        alt="Two Maldivian students smiling in crisp white and navy school uniforms"
+        src="/images/hero-kanbulo-v2.png"
+        alt="Maldivian students and professionals wearing Kanbulo-style school, corporate, restaurant and resort uniforms"
         fill
         priority
         sizes="100vw"
-        className="-z-10 object-cover object-[70%_center] opacity-70"
+        className="-z-10 object-cover object-center opacity-75"
       />
       <div className="absolute inset-0 -z-10 bg-ink/50 md:bg-transparent md:bg-[linear-gradient(90deg,var(--ink)_0%,color-mix(in_oklch,var(--ink)_70%,transparent)_45%,transparent_75%)]" aria-hidden />
       <div className="mx-auto flex min-h-[78svh] max-w-7xl flex-col justify-end gap-8 px-4 pb-16 pt-32 md:justify-center md:px-8 md:pb-24">

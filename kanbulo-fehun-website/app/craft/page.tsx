@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 }
 
 const stages = [
-  { title: 'Fabric selection', body: 'We choose breathable, colour-fast and easy-care fabrics suited to island heat and daily washing.', image: '/images/school-uniform.png', alt: 'Folded school shirt and skirt showing fabric texture' },
-  { title: 'Cutting & tailoring', body: 'Our tailoring team cuts patterns and sews on industrial machines, from individual fittings to large runs.', image: '/images/tailor.png', alt: 'Tailor sewing a navy uniform on an industrial sewing machine' },
-  { title: 'Ricoma embroidery', body: 'Logos and badges are digitised and stitched in-house on multi-head embroidery machines.', image: '/images/embroidery.png', alt: 'Multi-head embroidery machine stitching a logo' },
-  { title: 'Finishing & quality', body: 'Every garment is inspected, trimmed, pressed and packed by hand before it leaves our workshop.', image: '/images/graduation.png', alt: 'Graduates in finished purple and gold gowns' },
+  { title: 'Fabric selection', body: 'We choose breathable, colour-fast and easy-care fabrics suited to island heat and daily washing.', image: '/images/school-uniform.jpg', alt: 'Finished school shirt and trousers displayed on a mannequin' },
+  { title: 'Cutting & tailoring', body: 'Our tailoring team cuts patterns and sews on industrial machines, from individual fittings to large runs.', image: '/images/tailor.jpg', alt: 'Kanbulo tailor sewing black uniform trousers on an industrial machine' },
+  { title: 'Ricoma embroidery', body: 'Logos and badges are digitised and stitched in-house on multi-head embroidery machines.', image: '/images/embroidery.jpg', alt: 'Multi-head Ricoma embroidery machines in the Kanbulo workshop' },
+  { title: 'Finishing & quality', body: 'Every garment is inspected, trimmed, pressed and packed by hand before it leaves our workshop.', image: '/images/graduation.jpg', alt: 'Graduates wearing finished navy gowns and blue satin stoles' },
 ]
 
 export default function CraftPage() {
