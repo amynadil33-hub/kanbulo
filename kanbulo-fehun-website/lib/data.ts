@@ -199,12 +199,12 @@ export const corporateCategories = [
 ]
 
 export const hospitalityCategories = [
-  { title: 'Restaurants & Cafés', body: 'Front-of-house shirts, aprons and service wear.', image: '/images/hospitality.jpg' },
-  { title: 'Chefs & Kitchens', body: 'Chef jackets, trousers, aprons and kitchen essentials.', image: '/images/hospitality.jpg' },
-  { title: 'Hotels & Resorts', body: 'Reception, guest services and island resort uniforms.', image: '/images/resort-staff.jpg' },
-  { title: 'Retail & Customer Service', body: 'Smart, comfortable uniforms for shop floors and counters.', image: '/images/corporate.jpg' },
+  { title: 'Restaurants & Cafés', body: 'Front-of-house shirts, aprons and service wear.', image: '/images/crafted-for-every-profession.jpeg' },
+  { title: 'Chefs & Kitchens', body: 'Chef jackets, trousers, aprons and kitchen essentials.', image: '/images/crafted-for-every-profession.jpeg' },
+  { title: 'Hotels & Resorts', body: 'Reception, guest services and island resort uniforms.', image: '/images/corporate-staff-team.png' },
+  { title: 'Retail & Customer Service', body: 'Smart, comfortable uniforms for shop floors and counters.', image: '/images/corporate-uniforms-island-shore.png' },
   { title: 'Healthcare & Medical', body: 'Scrubs, tunics and clinic wear in easy-care fabrics.', image: '/images/tailor.jpg' },
-  { title: 'Housekeeping & Service', body: 'Durable, breathable service uniforms for daily wear.', image: '/images/resort-staff.jpg' },
+  { title: 'Housekeeping & Service', body: 'Durable, breathable service uniforms for daily wear.', image: '/images/corporate-staff-team.png' },
 ]
 
 export type Location = {
@@ -235,9 +235,9 @@ export type Project = {
 // Demo portfolio entries. Replace with real, client-approved projects via the admin portal.
 export const projects: Project[] = [
   { slug: 'demo-school-rollout', title: 'Sample project — School uniform rollout', category: 'School', image: '/images/hero-students.jpg', summary: 'Placeholder entry illustrating a full school uniform programme from sizing to delivery.' },
-  { slug: 'demo-corporate-refresh', title: 'Sample project — Corporate uniform refresh', category: 'Corporate', image: '/images/corporate.jpg', summary: 'Placeholder entry illustrating a branded office uniform with embroidered logo.' },
-  { slug: 'demo-kitchen-brigade', title: 'Sample project — Kitchen brigade workwear', category: 'Hospitality', image: '/images/hospitality.jpg', summary: 'Placeholder entry illustrating chef jackets and aprons for a restaurant team.' },
-  { slug: 'demo-resort-team', title: 'Sample project — Resort front-of-house', category: 'Hospitality', image: '/images/resort-staff.jpg', summary: 'Placeholder entry illustrating resort reception uniforms with custom piping.' },
+  { slug: 'demo-corporate-refresh', title: 'Sample project — Corporate uniform refresh', category: 'Corporate', image: '/images/tailored-every-profession.jpeg', summary: 'Placeholder entry illustrating a branded office uniform with embroidered logo.' },
+  { slug: 'demo-kitchen-brigade', title: 'Sample project — Kitchen brigade workwear', category: 'Hospitality', image: '/images/crafted-for-every-profession.jpeg', summary: 'Placeholder entry illustrating chef jackets and aprons for a restaurant team.' },
+  { slug: 'demo-resort-team', title: 'Sample project — Resort front-of-house', category: 'Hospitality', image: '/images/corporate-staff-team.png', summary: 'Placeholder entry illustrating resort reception uniforms with custom piping.' },
   { slug: 'demo-graduation', title: 'Sample project — Graduation ceremony', category: 'Institutional', image: '/images/graduation.jpg', summary: 'Placeholder entry illustrating graduation gowns and stoles for a ceremony.' },
   { slug: 'demo-embroidery', title: 'Sample project — Logo embroidery run', category: 'Corporate', image: '/images/embroidery.jpg', summary: 'Placeholder entry illustrating a bulk embroidery order on polo shirts.' },
 ]

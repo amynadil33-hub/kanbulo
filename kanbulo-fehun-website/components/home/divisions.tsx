@@ -8,24 +8,24 @@ const divisions = [
     href: '/school',
     title: 'School Uniforms & Essentials',
     body: 'Uniforms, sportswear, ties, badges, bags and graduation — shop by your child’s school.',
-    image: '/images/school-uniform.jpg',
-    alt: 'School uniform mannequin wearing a blue shirt, tie and black trousers',
+    image: '/images/school-activity-uniforms.png',
+    alt: 'Teal, lime and red school activity uniform polo shirts',
     cta: 'Shop now',
   },
   {
     href: '/corporate',
     title: 'Corporate & Institutional',
     body: 'Government, office, security and industrial uniforms with in-house embroidery for bulk orders.',
-    image: '/images/corporate.jpg',
-    alt: 'Uniform mannequin wearing a turquoise polo shirt and tailored black trousers',
+    image: '/images/corporate-uniforms-island-shore.png',
+    alt: 'Coordinated navy and blue corporate polo uniforms with branded accessories',
     cta: 'Explore corporate',
   },
   {
     href: '/hospitality',
     title: 'Hospitality & Workwear',
     body: 'Chef jackets, resort, retail, healthcare and housekeeping uniforms built for daily work.',
-    image: '/images/hospitality.jpg',
-    alt: 'Uniform mannequin wearing a red branded polo and tailored black trousers',
+    image: '/images/crafted-for-every-profession.jpeg',
+    alt: 'A tailored professional uniform range for office, healthcare and industrial teams',
     cta: 'Explore workwear',
   },
 ]
@@ -41,7 +41,7 @@ export function Divisions() {
         {divisions.map((d) => (
           <Link key={d.href} href={d.href} className="group flex flex-col gap-4">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-secondary">
-              <Image src={d.image} alt={d.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={d.image} alt={d.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-right transition-transform duration-700 group-hover:scale-105" />
             </div>
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-2">

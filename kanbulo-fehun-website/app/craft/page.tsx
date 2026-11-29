@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 const stages = [
-  { title: 'Fabric selection', body: 'We choose breathable, colour-fast and easy-care fabrics suited to island heat and daily washing.', image: '/images/school-uniform.jpg', alt: 'Finished school shirt and trousers displayed on a mannequin' },
+  { title: 'Fabric selection', body: 'We choose breathable, colour-fast and easy-care fabrics suited to island heat and daily washing.', image: '/images/school-activity-uniforms.png', alt: 'School activity polo shirts in teal, lime green and red' },
   { title: 'Cutting & tailoring', body: 'Our tailoring team cuts patterns and sews on industrial machines, from individual fittings to large runs.', image: '/images/tailor.jpg', alt: 'Kanbulo tailor sewing black uniform trousers on an industrial machine' },
   { title: 'Ricoma embroidery', body: 'Logos and badges are digitised and stitched in-house on multi-head embroidery machines.', image: '/images/embroidery.jpg', alt: 'Multi-head Ricoma embroidery machines in the Kanbulo workshop' },
   { title: 'Finishing & quality', body: 'Every garment is inspected, trimmed, pressed and packed by hand before it leaves our workshop.', image: '/images/graduation.jpg', alt: 'Graduates wearing finished navy gowns and blue satin stoles' },

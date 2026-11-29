@@ -34,7 +34,7 @@ export default function CorporatePage() {
 
       <section className="mx-auto grid max-w-7xl gap-12 px-4 py-20 md:grid-cols-[1fr_1.2fr] md:px-8">
         <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-          <Image src="/images/corporate.jpg" alt="Uniform mannequin wearing a turquoise polo shirt and tailored black trousers" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" />
+          <Image src="/images/profession-uniform-range.jpeg" alt="Tailored suit, medical coat and industrial work shirt from the professional uniform range" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover object-right" />
         </div>
         <div className="flex flex-col gap-8">
           <Eyebrow>Industries we serve</Eyebrow>
