@@ -177,6 +177,41 @@ create table if not exists public.site_content (
   primary key (key, locale)
 );
 
+-- API role grants ------------------------------------------------------------
+-- PostgreSQL privileges allow the API roles to reach these tables; RLS below
+-- still decides which rows each request is allowed to read or change.
+grant usage on schema public to anon, authenticated, service_role;
+grant usage on type public.admin_role, public.order_status, public.quote_status to authenticated, service_role;
+grant execute on function public.is_admin(public.admin_role) to authenticated, service_role;
+
+grant select on table
+  public.categories,
+  public.schools,
+  public.products,
+  public.product_variants,
+  public.school_products,
+  public.projects,
+  public.locations,
+  public.posts,
+  public.site_content
+to anon, authenticated;
+
+grant select, insert, update, delete on table
+  public.admin_users,
+  public.categories,
+  public.schools,
+  public.products,
+  public.product_variants,
+  public.school_products,
+  public.orders,
+  public.order_items,
+  public.quote_requests,
+  public.projects,
+  public.locations,
+  public.posts,
+  public.site_content
+to authenticated, service_role;
+
 -- RLS ------------------------------------------------------------------------
 alter table public.admin_users enable row level security;
 alter table public.categories enable row level security;
