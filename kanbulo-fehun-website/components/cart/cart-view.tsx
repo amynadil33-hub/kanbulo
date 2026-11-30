@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useActionState, useEffect } from 'react'
 import { CheckCircle2, Minus, Plus, Trash2 } from 'lucide-react'
-import { submitOrder, type ActionResult } from '@/app/actions'
+import { submitOrder, type ActionResult } from '@/lib/form-submit'
 import { itemKey, useCart } from '@/components/cart/cart-provider'
 import { Field, inputClass } from '@/components/forms/field'
 import { formatMVR } from '@/lib/data'
@@ -25,11 +25,6 @@ export function CartView() {
         <p className="leading-relaxed text-muted-foreground">
           Your reference is <span className="font-semibold text-foreground">{state.reference}</span>. Our team will verify your payment slip and confirm your order by phone.
         </p>
-        {state.demo && (
-          <p className="rounded-lg border border-dashed border-accent bg-accent/10 px-4 py-3 text-sm">
-            Demo mode: this order was validated but not stored. Connect Supabase to record orders in the admin portal.
-          </p>
-        )}
         <Link href="/school" className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground">Continue shopping</Link>
       </div>
     )
@@ -93,6 +88,7 @@ export function CartView() {
       <section aria-labelledby="checkout-heading" className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6">
         <h2 id="checkout-heading" className="text-2xl font-bold">Checkout</h2>
         <form action={action} className="flex flex-col gap-4">
+          <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <input type="hidden" name="items" value={JSON.stringify(items.map(({ slug, size, colour, quantity }) => ({ slug, size, colour, quantity })))} />
           <Field label="Parent / guardian name" htmlFor="name">
             <input id="name" name="name" required autoComplete="name" className={inputClass} />
@@ -117,7 +113,7 @@ export function CartView() {
             </p>
           </div>
 
-          <Field label="Payment slip (PNG, JPG or PDF, max 5 MB)" htmlFor="slip">
+          <Field label="Payment slip (PNG, JPG, WEBP or PDF, max 4 MB)" htmlFor="slip">
             <input id="slip" name="slip" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-semibold file:text-primary-foreground" />
           </Field>
 

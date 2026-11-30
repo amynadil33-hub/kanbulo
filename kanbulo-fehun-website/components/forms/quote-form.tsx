@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
-import { submitQuote, type ActionResult } from '@/app/actions'
+import { submitQuote, type ActionResult } from '@/lib/form-submit'
 import { Field, inputClass } from '@/components/forms/field'
 import { corporateCategories, hospitalityCategories } from '@/lib/data'
 
@@ -20,13 +20,13 @@ export function QuoteForm({ defaultCategory }: { defaultCategory?: string }) {
         <p className="leading-relaxed text-muted-foreground">
           Your reference is <span className="font-semibold text-foreground">{state.reference}</span>. Our corporate team will be in touch shortly.
         </p>
-        {state.demo && <p className="text-sm text-muted-foreground">Demo mode: validated but not stored until Supabase is connected.</p>}
       </div>
     )
   }
 
   return (
     <form action={action} className="grid gap-5 rounded-2xl border border-border bg-card p-6 md:grid-cols-2 md:p-8">
+      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <Field label="Organisation" htmlFor="organisation"><input id="organisation" name="organisation" required autoComplete="organization" className={inputClass} /></Field>
       <Field label="Contact name" htmlFor="contact"><input id="contact" name="contact" required autoComplete="name" className={inputClass} /></Field>
       <Field label="Phone" htmlFor="phone"><input id="phone" name="phone" type="tel" required autoComplete="tel" className={inputClass} /></Field>
@@ -39,7 +39,7 @@ export function QuoteForm({ defaultCategory }: { defaultCategory?: string }) {
       </Field>
       <Field label="Estimated quantity" htmlFor="quantity"><input id="quantity" name="quantity" type="number" min={1} required className={inputClass} /></Field>
       <Field label="Required delivery date" htmlFor="deliveryDate"><input id="deliveryDate" name="deliveryDate" type="date" className={inputClass} /></Field>
-      <Field label="Logo or reference files (up to 5, 5 MB each)" htmlFor="files">
+      <Field label="Logo or reference files (up to 5, 4 MB total)" htmlFor="files">
         <input id="files" name="files" type="file" multiple accept="image/png,image/jpeg,image/webp,application/pdf" className="pt-2 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-secondary file:px-4 file:py-2 file:text-sm file:font-semibold" />
       </Field>
       <div className="md:col-span-2">

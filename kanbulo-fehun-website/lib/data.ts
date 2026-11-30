@@ -11,7 +11,7 @@ export const brand = {
   founder: 'Ms. Yashfa Adam',
   whatsapp: '9607000000',
   phone: '+960 700 0000',
-  email: 'hello@kanbulo.mv',
+  email: 'kanbulowear@gmail.com',
 }
 
 export type Division = 'school' | 'corporate' | 'hospitality'
