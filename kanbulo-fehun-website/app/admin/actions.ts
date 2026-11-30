@@ -28,23 +28,27 @@ export async function loginAdmin(_: LoginResult, form: FormData): Promise<LoginR
   const { data, error } = await supabase.auth.signInWithPassword({ email, password })
   if (error || !data.user) return { error: 'The email or password is incorrect.' }
 
-  const admin = createSupabaseAdminClient()
-  const { data: existingAdmin, error: lookupError } = await admin
+  // Check the role with the signed-in user's session first. This respects RLS and
+  // does not make every login depend on the server secret key.
+  const { data: existingAdmin, error: lookupError } = await supabase
     .from('admin_users')
     .select('role')
     .eq('user_id', data.user.id)
     .maybeSingle()
 
   if (lookupError) {
+    console.error('Authenticated admin lookup failed:', lookupError.code, lookupError.message)
     await supabase.auth.signOut()
-    return { error: 'Admin access could not be verified. Check the Supabase migration.' }
+    return { error: `Admin table check failed (${lookupError.code || 'unknown'}). Confirm the migration and RLS policies.` }
   }
 
   if (!existingAdmin && approvedAdminEmails().includes(email)) {
+    const admin = createSupabaseAdminClient()
     const { error: createError } = await admin.from('admin_users').insert({ user_id: data.user.id, role: 'owner' })
     if (createError) {
+      console.error('Admin role creation failed:', createError.code, createError.message)
       await supabase.auth.signOut()
-      return { error: 'Your admin role could not be created.' }
+      return { error: `Admin role creation failed (${createError.code || 'unknown'}). Check SUPABASE_SECRET_KEY and ADMIN_EMAILS.` }
     }
   } else if (!existingAdmin) {
     await supabase.auth.signOut()
