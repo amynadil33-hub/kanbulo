@@ -3,9 +3,12 @@
 create extension if not exists "pgcrypto";
 
 -- Roles ----------------------------------------------------------------------
-create type public.admin_role as enum ('owner', 'manager', 'staff');
+do $$ begin
+  create type public.admin_role as enum ('owner', 'manager', 'staff');
+exception when duplicate_object then null;
+end $$;
 
-create table public.admin_users (
+create table if not exists public.admin_users (
   user_id uuid primary key references auth.users(id) on delete cascade,
   role public.admin_role not null default 'staff',
   created_at timestamptz not null default now()
@@ -25,7 +28,7 @@ returns boolean language sql stable security definer set search_path = public as
 $$;
 
 -- Catalogue ------------------------------------------------------------------
-create table public.categories (
+create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   name text not null,
@@ -33,7 +36,7 @@ create table public.categories (
   sort_order int not null default 0
 );
 
-create table public.schools (
+create table if not exists public.schools (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   name text not null,
@@ -44,7 +47,7 @@ create table public.schools (
   is_active boolean not null default true
 );
 
-create table public.products (
+create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   name text not null,
@@ -57,7 +60,7 @@ create table public.products (
   created_at timestamptz not null default now()
 );
 
-create table public.product_variants (
+create table if not exists public.product_variants (
   id uuid primary key default gen_random_uuid(),
   product_id uuid not null references public.products(id) on delete cascade,
   size text not null,
@@ -67,16 +70,19 @@ create table public.product_variants (
   unique (product_id, size, colour)
 );
 
-create table public.school_products (
+create table if not exists public.school_products (
   school_id uuid references public.schools(id) on delete cascade,
   product_id uuid references public.products(id) on delete cascade,
   primary key (school_id, product_id)
 );
 
 -- Orders (retail) ------------------------------------------------------------
-create type public.order_status as enum ('pending_payment', 'payment_submitted', 'verified', 'ready', 'completed', 'cancelled');
+do $$ begin
+  create type public.order_status as enum ('pending_payment', 'payment_submitted', 'verified', 'ready', 'completed', 'cancelled');
+exception when duplicate_object then null;
+end $$;
 
-create table public.orders (
+create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
   reference text unique not null,
   customer_name text not null,
@@ -92,7 +98,7 @@ create table public.orders (
   created_at timestamptz not null default now()
 );
 
-create table public.order_items (
+create table if not exists public.order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references public.orders(id) on delete cascade,
   variant_id uuid references public.product_variants(id) on delete set null,
@@ -104,9 +110,12 @@ create table public.order_items (
 );
 
 -- Quotes (corporate) ---------------------------------------------------------
-create type public.quote_status as enum ('new', 'in_review', 'quoted', 'won', 'closed');
+do $$ begin
+  create type public.quote_status as enum ('new', 'in_review', 'quoted', 'won', 'closed');
+exception when duplicate_object then null;
+end $$;
 
-create table public.quote_requests (
+create table if not exists public.quote_requests (
   id uuid primary key default gen_random_uuid(),
   reference text unique not null,
   organisation text not null,
@@ -123,7 +132,7 @@ create table public.quote_requests (
 );
 
 -- Content --------------------------------------------------------------------
-create table public.projects (
+create table if not exists public.projects (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   title text not null,
@@ -135,7 +144,7 @@ create table public.projects (
   completed_on date
 );
 
-create table public.locations (
+create table if not exists public.locations (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   island text not null,
@@ -147,7 +156,7 @@ create table public.locations (
   sort_order int not null default 0
 );
 
-create table public.posts (
+create table if not exists public.posts (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null,
   title text not null,
@@ -159,7 +168,7 @@ create table public.posts (
   published_at timestamptz
 );
 
-create table public.site_content (
+create table if not exists public.site_content (
   key text not null,
   locale text not null default 'en' check (locale in ('en', 'dv')),
   value jsonb not null,
@@ -184,6 +193,15 @@ alter table public.posts enable row level security;
 alter table public.site_content enable row level security;
 
 -- Public read for published catalogue/content
+drop policy if exists "public read categories" on public.categories;
+drop policy if exists "public read schools" on public.schools;
+drop policy if exists "public read products" on public.products;
+drop policy if exists "public read variants" on public.product_variants;
+drop policy if exists "public read school_products" on public.school_products;
+drop policy if exists "public read projects" on public.projects;
+drop policy if exists "public read locations" on public.locations;
+drop policy if exists "public read posts" on public.posts;
+drop policy if exists "public read site_content" on public.site_content;
 create policy "public read categories" on public.categories for select using (true);
 create policy "public read schools" on public.schools for select using (is_active);
 create policy "public read products" on public.products for select using (is_active);
@@ -198,6 +216,20 @@ create policy "public read site_content" on public.site_content for select using
 -- No anon insert/select policies: customers cannot read other people's data.
 
 -- Admin access
+drop policy if exists "admins manage categories" on public.categories;
+drop policy if exists "admins manage schools" on public.schools;
+drop policy if exists "admins manage products" on public.products;
+drop policy if exists "admins manage variants" on public.product_variants;
+drop policy if exists "admins manage school_products" on public.school_products;
+drop policy if exists "admins manage orders" on public.orders;
+drop policy if exists "admins manage order_items" on public.order_items;
+drop policy if exists "admins manage quotes" on public.quote_requests;
+drop policy if exists "admins manage projects" on public.projects;
+drop policy if exists "admins manage locations" on public.locations;
+drop policy if exists "admins manage posts" on public.posts;
+drop policy if exists "admins manage site_content" on public.site_content;
+drop policy if exists "admins read admin_users" on public.admin_users;
+drop policy if exists "owners manage admin_users" on public.admin_users;
 create policy "admins manage categories" on public.categories for all using (public.is_admin('manager')) with check (public.is_admin('manager'));
 create policy "admins manage schools" on public.schools for all using (public.is_admin('manager')) with check (public.is_admin('manager'));
 create policy "admins manage products" on public.products for all using (public.is_admin('manager')) with check (public.is_admin('manager'));
@@ -222,6 +254,9 @@ insert into storage.buckets (id, name, public) values
   ('quote-attachments', 'quote-attachments', false)
 on conflict (id) do nothing;
 
+drop policy if exists "public read media" on storage.objects;
+drop policy if exists "admins manage media" on storage.objects;
+drop policy if exists "admins read private uploads" on storage.objects;
 create policy "public read media" on storage.objects for select
   using (bucket_id in ('product-images', 'project-photos', 'site-media'));
 create policy "admins manage media" on storage.objects for all
