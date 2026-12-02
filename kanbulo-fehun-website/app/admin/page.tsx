@@ -11,6 +11,15 @@ export const metadata: Metadata = { title: 'Admin', robots: { index: false, foll
 export const dynamic = 'force-dynamic'
 
 const sections = ['Dashboard', 'Orders', 'Quotes', 'Products', 'Schools', 'Projects', 'Locations', 'Journal'] as const
+const manageLinks = [
+  ['categories', 'Edit categories'],
+  ['schools', 'Edit schools'],
+  ['products', 'Edit products'],
+  ['projects', 'Edit projects'],
+  ['locations', 'Edit locations'],
+  ['posts', 'Edit journal'],
+  ['site-content', 'Edit site content'],
+] as const
 const orderStatuses = ['pending_payment', 'payment_submitted', 'verified', 'ready', 'completed', 'cancelled']
 const quoteStatuses = ['new', 'in_review', 'quoted', 'won', 'closed']
 
@@ -142,6 +151,7 @@ export default async function AdminPage() {
         <nav aria-label="Admin" className="flex-1">
           <ul className="flex flex-wrap gap-1 md:flex-col">
             {sections.map((section, index) => <li key={section}><a href={`#${section.toLowerCase()}`} className={`block rounded-md px-3 py-2 text-sm ${index === 0 ? 'bg-primary text-primary-foreground' : 'text-ink-foreground/70 hover:text-ink-foreground'}`}>{section}</a></li>)}
+            {manageLinks.map(([resource, title]) => <li key={resource}><Link href={`/admin/manage/${resource}`} className="block rounded-md px-3 py-2 text-sm text-ink-foreground/70 hover:text-ink-foreground">{title}</Link></li>)}
           </ul>
         </nav>
         <div className="text-xs text-ink-foreground/70"><p className="truncate">{user.email}</p><p>{label(adminUser.role)}</p></div>
@@ -187,7 +197,7 @@ export default async function AdminPage() {
         </section>
 
         <section id="products" className="flex flex-col gap-4 rounded-xl bg-card p-5 md:p-6">
-          <h2 className="text-xl font-bold">Products & stock</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">Products & stock</h2><Link href="/admin/manage/products" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Manage products</Link></div>
           <div className="overflow-x-auto"><table className="w-full min-w-[560px] text-left text-sm"><thead className="text-muted-foreground"><tr className="border-b border-border"><th className="py-2 font-medium">Product</th><th className="py-2 font-medium">Price</th><th className="py-2 font-medium">Variants</th><th className="py-2 font-medium">Stock</th><th className="py-2 font-medium">Status</th></tr></thead><tbody>{products.map((product) => <tr key={product.id} className="border-b border-border"><td className="py-2.5 font-medium">{product.name}</td><td>{formatMVR(Number(product.base_price))}</td><td>{product.product_variants.length}</td><td>{product.product_variants.reduce((sum, variant) => sum + variant.stock, 0)}</td><td>{product.is_active ? 'Active' : 'Hidden'}</td></tr>)}</tbody></table></div>
           {products.length === 0 && <p className="text-sm text-muted-foreground">No Supabase products yet.</p>}
         </section>
@@ -199,6 +209,10 @@ export default async function AdminPage() {
             ['locations', 'Locations', locations.map((item) => `${item.name} — ${item.island}`)],
             ['journal', 'Journal', posts.map((item) => `${item.title}${item.published_at ? '' : ' — Draft'}`)],
           ].map(([id, title, items]) => <div key={id as string} id={id as string} className="flex flex-col gap-3 rounded-xl bg-card p-6"><h2 className="text-lg font-bold">{title}</h2>{(items as string[]).length ? <ul className="space-y-1.5 text-sm text-muted-foreground">{(items as string[]).map((item) => <li key={item}>{item}</li>)}</ul> : <p className="text-sm text-muted-foreground">No records yet.</p>}</div>)}
+        </section>
+
+        <section className="rounded-xl bg-card p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-bold">Website content editor</h2><p className="text-sm text-muted-foreground">Create and edit categories, schools, projects, locations, journal posts and structured page content.</p></div><Link href="/admin/manage/site-content" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Manage content</Link></div>
         </section>
       </div>
     </div>
