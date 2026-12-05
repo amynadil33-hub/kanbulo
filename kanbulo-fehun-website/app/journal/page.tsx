@@ -2,11 +2,13 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { PageHero } from '@/components/site/section'
-import { posts } from '@/lib/data'
+import { getPublicPosts } from '@/lib/supabase/public-data'
 
 export const metadata: Metadata = { title: 'Journal', description: 'School uniform guides, textile care, company news and Maldivian craftsmanship.' }
+export const dynamic = 'force-dynamic'
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const { data: posts } = await getPublicPosts()
   return (
     <>
       <PageHero eyebrow="Journal" title="Guides, care and craft." />

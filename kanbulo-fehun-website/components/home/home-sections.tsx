@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { Eyebrow } from '@/components/site/section'
 import { ProductCard } from '@/components/shop/product-card'
-import { brand, locations, products } from '@/lib/data'
+import { brand } from '@/lib/data'
+import { getPublicLocations, getPublicProducts } from '@/lib/supabase/public-data'
 
-export function FeaturedProducts() {
+export async function FeaturedProducts() {
+  const { data: products } = await getPublicProducts()
   const featured = products.filter((p) => p.stock > 0).slice(0, 4)
   return (
     <section className="bg-secondary/60">
@@ -86,13 +88,14 @@ export function Story() {
   )
 }
 
-export function LocationsStrip() {
+export async function LocationsStrip() {
+  const { data: locations } = await getPublicLocations()
   const islands = Array.from(new Set(locations.map((l) => l.island)))
   return (
     <section className="mx-auto grid max-w-7xl gap-10 px-4 py-20 md:grid-cols-2 md:items-center md:px-8 md:py-28">
       <div className="flex flex-col gap-6">
         <Eyebrow>Visit us</Eyebrow>
-        <h2 className="text-balance text-3xl font-bold md:text-5xl">Five locations across {islands.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</h2>
+        <h2 className="text-balance text-3xl font-bold md:text-5xl">{locations.length} location{locations.length === 1 ? '' : 's'} across {islands.length ? islands.join(', ').replace(/, ([^,]*)$/, ' and $1') : 'the Maldives'}.</h2>
         <ul className="flex flex-col">
           {locations.map((l) => (
             <li key={l.id} className="flex items-center gap-3 border-b border-border py-3">

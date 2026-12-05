@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
-import { formatMVR, getProduct } from '@/lib/data'
+import { formatMVR } from '@/lib/data'
 import { createSupabaseAdminClient } from '@/lib/supabase/admin'
+import { getPublicProducts } from '@/lib/supabase/public-data'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -217,8 +218,9 @@ async function handleOrder(form: FormData) {
   let totalQty = 0
   const itemDescriptions: string[] = []
   const orderItems: OrderItemInsert[] = []
+  const { data: storeProducts } = await getPublicProducts()
   for (const line of lines) {
-    const product = getProduct(String(line.slug))
+    const product = storeProducts.find((item) => item.slug === String(line.slug))
     const quantity = Number(line.quantity)
     if (!product) return { error: 'One of the items is no longer available.' }
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_LINE_QTY) return { error: 'Invalid quantity in cart.' }

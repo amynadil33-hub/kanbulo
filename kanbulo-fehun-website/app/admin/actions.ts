@@ -169,6 +169,7 @@ export async function saveAdminResource(resourceName: string, id: string, form: 
     const payload = { slug: slug(form), name: required(form, 'name', 'Name'), name_dv: optional(form, 'name_dv'), description: optional(form, 'description', 10_000), category_id: optional(form, 'category_id', 100), base_price: numberValue(form, 'base_price'), image_paths: lines(form, 'image_paths'), is_active: checked(form, 'is_active') }
     if (payload.base_price < 0) throw new Error('Price cannot be negative.')
     const variants = parseVariants(form)
+    const schoolIds = form.getAll('school_ids').filter((entry): entry is string => typeof entry === 'string' && entry.length > 0)
     const result = id
       ? await supabase.from('products').update(payload).eq('id', id).select('id').single()
       : await supabase.from('products').insert(payload).select('id').single()
@@ -180,6 +181,14 @@ export async function saveAdminResource(resourceName: string, id: string, form: 
       if (!error && variants.length) {
         const variantResult = await supabase.from('product_variants').insert(variants.map((variant) => ({ ...variant, product_id: productId })))
         error = variantResult.error
+      }
+      if (!error) {
+        const removeSchoolsResult = await supabase.from('school_products').delete().eq('product_id', productId)
+        error = removeSchoolsResult.error
+      }
+      if (!error && schoolIds.length) {
+        const schoolResult = await supabase.from('school_products').insert(schoolIds.map((schoolId) => ({ product_id: productId, school_id: schoolId })))
+        error = schoolResult.error
       }
     }
   } else if (resourceName === 'projects') {

@@ -71,14 +71,15 @@ function recordName(resource: AdminResource, row: AdminRow) {
   return String(row.name || row.title || row.slug || row.id)
 }
 
-function ResourceFields({ resource, row, categories }: { resource: AdminResource; row: AdminRow | null; categories: AdminRow[] }) {
+function ResourceFields({ resource, row, categories, schools }: { resource: AdminResource; row: AdminRow | null; categories: AdminRow[]; schools: AdminRow[] }) {
   if (resource === 'categories') return <><TextField row={row} name="name" label="Name" required /><TextField row={row} name="slug" label="Slug" required placeholder="school-shirts" /><SelectField row={row} name="division" label="Division" options={[{ value: 'school', label: 'School' }, { value: 'corporate', label: 'Corporate' }, { value: 'hospitality', label: 'Hospitality' }]} /><TextField row={row} name="sort_order" label="Sort order" type="number" /></>
 
   if (resource === 'schools') return <><TextField row={row} name="name" label="Name" required /><TextField row={row} name="slug" label="Slug" required /><TextField row={row} name="name_dv" label="Dhivehi name" /><TextField row={row} name="island" label="Island" /><TextField row={row} name="colours" label="School colours" /><ImageUploader name="logo_path" label="School logo" bucket="site-media" defaultValues={stringValue(row, 'logo_path') ? [stringValue(row, 'logo_path')] : []} /><CheckboxField row={row} name="is_active" label="Visible on website" fallback /></>
 
   if (resource === 'products') {
     const variants = Array.isArray(row?.product_variants) ? (row.product_variants as AdminRow[]).map((variant) => [variant.size, variant.colour, variant.stock, variant.price ?? ''].join(' | ')).join('\n') : ''
-    return <><TextField row={row} name="name" label="Name" required /><TextField row={row} name="slug" label="Slug" required /><TextField row={row} name="name_dv" label="Dhivehi name" /><TextAreaField row={row} name="description" label="Description" rows={5} /><label className="flex flex-col gap-1.5 text-sm font-medium">Category<select name="category_id" defaultValue={stringValue(row, 'category_id')} className={inputClass}><option value="">No category</option>{categories.map((category) => <option key={String(category.id)} value={String(category.id)}>{String(category.name)}</option>)}</select></label><TextField row={row} name="base_price" label="Base price (MVR)" type="number" step="0.01" required /><ImageUploader name="image_paths" label="Product images" bucket="product-images" multiple defaultValues={Array.isArray(row?.image_paths) ? row.image_paths.map(String) : []} /><label className="flex flex-col gap-1.5 text-sm font-medium">Variants — one per line<textarea name="variants" rows={6} defaultValue={variants} placeholder="24 | White | 20 | 185" className={`${inputClass} h-auto py-3 font-mono`} /><span className="font-normal text-muted-foreground">Format: Size | Colour | Stock | Optional price</span></label><CheckboxField row={row} name="is_active" label="Visible on website" fallback /></>
+    const selectedSchools = Array.isArray(row?.school_products) ? (row.school_products as AdminRow[]).map((link) => String(link.school_id)) : []
+    return <><TextField row={row} name="name" label="Name" required /><TextField row={row} name="slug" label="Slug" required /><TextField row={row} name="name_dv" label="Dhivehi name" /><TextAreaField row={row} name="description" label="Description" rows={5} /><label className="flex flex-col gap-1.5 text-sm font-medium">Category<select name="category_id" defaultValue={stringValue(row, 'category_id')} className={inputClass}><option value="">No category</option>{categories.map((category) => <option key={String(category.id)} value={String(category.id)}>{String(category.name)}</option>)}</select></label><label className="flex flex-col gap-1.5 text-sm font-medium">Available at schools<select name="school_ids" multiple defaultValue={selectedSchools} className={`${inputClass} h-32 py-2`}>{schools.map((school) => <option key={String(school.id)} value={String(school.id)}>{String(school.name)}</option>)}</select><span className="font-normal text-muted-foreground">Hold Ctrl or Command to select multiple schools.</span></label><TextField row={row} name="base_price" label="Base price (MVR)" type="number" step="0.01" required /><ImageUploader name="image_paths" label="Product images" bucket="product-images" multiple defaultValues={Array.isArray(row?.image_paths) ? row.image_paths.map(String) : []} /><label className="flex flex-col gap-1.5 text-sm font-medium">Variants — one per line<textarea name="variants" rows={6} defaultValue={variants} placeholder="24 | White | 20 | 185" className={`${inputClass} h-auto py-3 font-mono`} /><span className="font-normal text-muted-foreground">Format: Size | Colour | Stock | Optional price</span></label><CheckboxField row={row} name="is_active" label="Visible on website" fallback /></>
   }
 
   if (resource === 'projects') return <><TextField row={row} name="title" label="Title" required /><TextField row={row} name="slug" label="Slug" required /><TextField row={row} name="category" label="Category" required /><TextAreaField row={row} name="summary" label="Summary" /><TextAreaField row={row} name="body" label="Project story" rows={8} /><ImageUploader name="photo_paths" label="Project photos" bucket="project-photos" multiple defaultValues={Array.isArray(row?.photo_paths) ? row.photo_paths.map(String) : []} /><TextField row={row} name="completed_on" label="Completed date" type="date" /><CheckboxField row={row} name="is_published" label="Published on website" /></>
@@ -108,16 +109,18 @@ export default async function ManageResourcePage({ params, searchParams }: { par
   if (!admin) redirect('/admin/login')
 
   const table = resource === 'site-content' ? 'site_content' : resource
-  const select = resource === 'products' ? '*,product_variants(id,size,colour,price,stock)' : '*'
+  const select = resource === 'products' ? '*,product_variants(id,size,colour,price,stock),school_products(school_id)' : '*'
   const orderColumn = resource === 'site-content' ? 'key' : resource === 'locations' || resource === 'categories' ? 'sort_order' : resource === 'posts' ? 'published_at' : resource === 'projects' ? 'title' : 'name'
-  const [{ data, error }, { data: categoryData }] = await Promise.all([
+  const [{ data, error }, { data: categoryData }, { data: schoolData }] = await Promise.all([
     supabase.from(table).select(select).order(orderColumn, { ascending: resource !== 'posts', nullsFirst: false }),
     supabase.from('categories').select('id,name').order('sort_order'),
+    supabase.from('schools').select('id,name').eq('is_active', true).order('name'),
   ])
   if (error) throw new Error(`Could not load ${resourceNames[resource]}: ${error.message}`)
 
   const records = (data || []) as unknown as AdminRow[]
   const categories = (categoryData || []) as unknown as AdminRow[]
+  const schools = (schoolData || []) as unknown as AdminRow[]
   const editRecord = query.edit ? records.find((record) => recordId(resource, record) === query.edit) || null : null
   const action = saveAdminResource.bind(null, resource, query.edit || '')
   const canEdit = admin.role === 'owner' || admin.role === 'manager'
@@ -150,7 +153,7 @@ export default async function ManageResourcePage({ params, searchParams }: { par
 
           <section className="rounded-2xl bg-card p-5 shadow-sm lg:sticky lg:top-6">
             <h2 className="text-lg font-bold">{editRecord ? `Edit ${recordName(resource, editRecord)}` : `Add ${resourceNames[resource]}`}</h2>
-            {canEdit ? <form action={action} className="mt-5 flex flex-col gap-4"><ResourceFields resource={resource} row={editRecord} categories={categories} /><button type="submit" className="mt-2 h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground">{editRecord ? 'Save changes' : 'Create record'}</button></form> : <p className="mt-4 text-sm text-muted-foreground">Ask an owner to upgrade your admin role.</p>}
+            {canEdit ? <form action={action} className="mt-5 flex flex-col gap-4"><ResourceFields resource={resource} row={editRecord} categories={categories} schools={schools} /><button type="submit" className="mt-2 h-12 rounded-full bg-primary px-6 font-semibold text-primary-foreground">{editRecord ? 'Save changes' : 'Create record'}</button></form> : <p className="mt-4 text-sm text-muted-foreground">Ask an owner to upgrade your admin role.</p>}
           </section>
         </div>
       </div>

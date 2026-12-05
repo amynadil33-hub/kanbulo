@@ -4,15 +4,12 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ChevronLeft } from 'lucide-react'
 import { AddToCart } from '@/components/shop/add-to-cart'
-import { formatMVR, getProduct, products, schools, stockLabel } from '@/lib/data'
-
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }))
-}
+import { formatMVR, stockLabel } from '@/lib/data'
+import { getPublicProduct, getPublicSchools } from '@/lib/supabase/public-data'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const product = getProduct(slug)
+  const { data: product } = await getPublicProduct(slug)
   return product ? { title: product.name, description: product.description } : {}
 }
 
@@ -25,7 +22,7 @@ export default async function ProductPage({
 }) {
   const { slug } = await params
   const { school } = await searchParams
-  const product = getProduct(slug)
+  const [{ data: product }, { data: schools }] = await Promise.all([getPublicProduct(slug), getPublicSchools()])
   if (!product) notFound()
 
   const stock = stockLabel(product.stock)

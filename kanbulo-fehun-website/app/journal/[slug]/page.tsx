@@ -2,21 +2,17 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { posts } from '@/lib/data'
-
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }))
-}
+import { getPublicPost } from '@/lib/supabase/public-data'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const { data: post } = await getPublicPost(slug)
   return post ? { title: post.title, description: post.excerpt } : {}
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const post = posts.find((p) => p.slug === slug)
+  const { data: post } = await getPublicPost(slug)
   if (!post) notFound()
 
   return (

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Search } from 'lucide-react'
 import { DemoNotice, PageHero } from '@/components/site/section'
 import { ProductCard } from '@/components/shop/product-card'
-import { products, schoolCategories, schools } from '@/lib/data'
+import { getPublicProducts, getPublicSchools } from '@/lib/supabase/public-data'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
@@ -23,9 +23,13 @@ function buildHref(current: Record<string, string | undefined>, patch: Record<st
 export default async function SchoolPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams
   const { school, category, q, size, instock } = params
+  const [schoolsResult, productsResult] = await Promise.all([getPublicSchools(), getPublicProducts()])
+  const schools = schoolsResult.data
+  const products = productsResult.data
   const selectedSchool = schools.find((s) => s.slug === school)
 
   const allSizes = Array.from(new Set(products.filter((p) => p.division === 'school').flatMap((p) => p.sizes)))
+  const categories = Array.from(new Set(products.filter((p) => p.division === 'school').map((p) => p.category)))
 
   const results = products.filter((p) => {
     if (p.division !== 'school') return false
@@ -68,7 +72,7 @@ export default async function SchoolPage({ searchParams }: { searchParams: Searc
             )
           })}
         </div>
-        <DemoNotice>School names are placeholders. Real schools and their linked products are managed in the admin portal.</DemoNotice>
+        {(!schoolsResult.isLive || !productsResult.isLive) && <DemoNotice>Supabase could not be reached, so the catalogue is showing local fallback data.</DemoNotice>}
       </section>
 
       <section aria-labelledby="catalogue-heading" className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:px-8 lg:grid-cols-[240px_1fr]">
@@ -95,7 +99,7 @@ export default async function SchoolPage({ searchParams }: { searchParams: Searc
                   All
                 </Link>
               </li>
-              {schoolCategories.map((c) => (
+              {categories.map((c) => (
                 <li key={c}>
                   <Link href={buildHref(params, { category: c })} className={cn('block rounded-full px-3 py-1.5 text-sm lg:rounded-md', category === c ? 'bg-secondary font-semibold' : 'text-muted-foreground hover:text-foreground')}>
                     {c}

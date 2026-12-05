@@ -2,15 +2,16 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { DemoNotice, PageHero } from '@/components/site/section'
-import { projects } from '@/lib/data'
+import { getPublicProjects } from '@/lib/supabase/public-data'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = { title: 'Our Projects', description: 'School, corporate, hospitality and institutional uniform projects by Kan’bulo Fehun.' }
 
-const categories = ['All', 'School', 'Corporate', 'Hospitality', 'Institutional'] as const
-
 export default async function ProjectsPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams
+  const projectsResult = await getPublicProjects()
+  const projects = projectsResult.data
+  const categories = ['All', ...Array.from(new Set(projects.map((project) => project.category)))]
   const active = category ?? 'All'
   const list = active === 'All' ? projects : projects.filter((p) => p.category === active)
 
@@ -18,7 +19,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
     <>
       <PageHero eyebrow="Our Projects" title="Uniform programmes, delivered." body="A portfolio of school, corporate and institutional assignments." />
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 md:px-8">
-        <DemoNotice>These are sample entries. Add real, client-approved projects with photos from the admin portal.</DemoNotice>
+        {!projectsResult.isLive && <DemoNotice>Supabase could not be reached, so this page is showing local fallback projects.</DemoNotice>}
         <nav aria-label="Project categories" className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <Link

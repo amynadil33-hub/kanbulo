@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 import { MapPin, Phone } from 'lucide-react'
 import { PageHero } from '@/components/site/section'
-import { locations } from '@/lib/data'
+import { getPublicLocations } from '@/lib/supabase/public-data'
 
 export const metadata: Metadata = { title: 'Our Locations', description: 'Kan’bulo Fehun stores in Hulhumalé, Malé and Kulhudhuffushi.' }
+export const dynamic = 'force-dynamic'
 
-export default function LocationsPage() {
+export default async function LocationsPage() {
+  const { data: locations } = await getPublicLocations()
   return (
     <>
-      <PageHero eyebrow="Our Locations" title="Visit a Kan’bulo store." body="Five locations across Hulhumalé, Malé and Kulhudhuffushi for fittings, collections and enquiries." />
+      <PageHero eyebrow="Our Locations" title="Visit a Kan’bulo store." body={`${locations.length} location${locations.length === 1 ? '' : 's'} for fittings, collections and enquiries.`} />
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 md:px-8">
         <ul className="grid gap-6 md:grid-cols-2">
           {locations.map((l) => (
